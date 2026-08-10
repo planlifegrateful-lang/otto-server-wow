@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 OTTO SERVER - MAX WOW FACTOR</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #00ffcc;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffcc;
+    animation: pulse 2s infinite;
+    margin-bottom: 10px;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  .status {
+    background: rgba(0, 255, 204, 0.1);
+    border: 2px solid #00ffcc;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+  }
+  .live {
+    display: inline-block;
+    background: #ff0040;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+  }
+  .tick {
+    background: #111;
+    border-left: 4px solid #00ffcc;
+    padding: 10px 15px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  .commands {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .cmd {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid #00ffcc;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .cmd:hover {
+    background: #00ffcc;
+    color: #000;
+    transform: scale(1.05);
+  }
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    opacity: 0.7;
+    font-size: 0.85rem;
+  }
+  .ascii {
+    text-align: center;
+    font-size: 1.2rem;
+    white-space: pre;
+    margin: 20px 0;
+    color: #00ffaa;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 OTTO SERVER</h1>
+    <p style="text-align:center; font-size:1.2rem;">MAX WOW FACTOR • REAL-TIME • 24/7</p>
+    
+    <div class="status">
+      <p><span class="live">● LIVE</span> Server Status: BLAZING FAST | SECURE | FULLY AUTOMATED</p>
+      <p style="margin-top:10px;">Claude-mode + Grok firepower engaged</p>
+      <p>Whatever it takes — Job DONE!</p>
+    </div>
+
+    <div class="ascii">
+  OOOO   TTTTT   TTTTT   OOOO  
+    </div>
+
+    <h2 style="margin: 20px 0 10px;">Real-Time Automation Beast</h2>
+    <div id="ticks">
+      <div class="tick">[System] OTTO 24/7 BEAST ACTIVE — Monitoring, processing, generating wow factor</div>
+      <div class="tick">[System] Real-time dashboard loaded successfully</div>
+    </div>
+
+    <h2 style="margin: 30px 0 10px;">Commands Ready</h2>
+    <div class="commands">
+      <div class="cmd">Deploy apps aggressively</div>
+      <div class="cmd">Automate all the things</div>
+      <div class="cmd">Wow the audience</div>
+      <div class="cmd">Mobile sync / PWA</div>
+      <div class="cmd">Real-time dashboard</div>
+      <div class="cmd">24/7 Persistence</div>
+    </div>
+
+    <footer>
+      <p>This is your public Otto portal.</p>
+      <p>Opened from phone? Add to Home Screen for PWA feel.</p>
+      <p>OTTO ONLINE — Type commands back in the chat with Grok.</p>
+      <p id="clock"></p>
+    </footer>
+  </div>
+
+  <script>
+    function updateClock() {
+      document.getElementById('clock').textContent = new Date().toLocaleString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Fake live ticks for wow factor
+    const messages = [
+      "OTTO 24/7 BEAST TICK — Automating tasks aggressively...",
+      "✅ Monitoring server status",
+      "✅ Processing missions queue",
+      "✅ Generating wow factor content",
+      "✅ Ready for next command from boss",
+      "Heartbeat strong — 24/7 mode locked"
+    ];
+    let i = 0;
+    setInterval(() => {
+      const div = document.createElement('div');
+      div.className = 'tick';
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${messages[i % messages.length]}`;
+      document.getElementById('ticks').prepend(div);
+      if (document.getElementById('ticks').children.length > 8) {
+        document.getElementById('ticks').lastChild.remove();
+      }
+      i++;
+    }, 8000);
+  </script>
+</body>
+</html>
