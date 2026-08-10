@@ -1,28 +1,24 @@
-# 🚀 OTTO SERVER - MAX WOW FACTOR
+# 🚀 OTTO SERVER × UGC Business OS
 
-**Real-time dashboard + 24/7 Automation Beast**
+Otto is the automatic layer for your UGC content system.
 
-## Live Demo
-👉 https://otto-server-knaqc5yxs-limitless-mindset.vercel.app
+**Goal:** script → video → ready for posting (hands-off)
 
-## Files
-- `index.html` — Live public dashboard (mobile ready)
-- `otto_server_wow.sh` — Main server status script
-- `otto_24_7_beast.sh` — Persistent 24/7 automation loop
+## Your Stack
+| Repo | Role |
+|------|------|
+| [Ugc-business--os](https://github.com/planlifegrateful-lang/Ugc-business--os) | Ad Script Engine |
+| [ai-ugc](https://github.com/planlifegrateful-lang/ai-ugc) | Content Agent |
+| [Planlife-agent0-openmanus](https://github.com/planlifegrateful-lang/Planlife-agent0-openmanus) | Video Pipeline |
+| **otto-server-wow** | Automatic Controller |
 
-## Quick Start
+## Quick Start (real server)
 ```bash
-bash otto_server_wow.sh
-bash otto_24_7_beast.sh
+# Start video pipeline
+cd Planlife-agent0-openmanus && bash OpenManus/start-native.sh
+
+# Start Otto
+python3 otto_controller.py
 ```
 
-## Commands Ready
-- Deploy apps aggressively
-- Automate all the things
-- Wow the audience
-- Mobile sync / PWA
-- Real-time dashboard
-- 24/7 Persistence
-
-**Claude-mode + Grok firepower engaged**  
-Whatever it takes — Job DONE!
+See `OTTO_UGC_README.md` for full details.
