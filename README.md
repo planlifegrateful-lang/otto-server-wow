@@ -1,10 +1,38 @@
-# 🚀 OTTO SERVER × UGC Business OS
+# 🚀 OTTO SERVER v10 — Max Wow Factor Real-Time Dashboard & 24/7 Automation Beast
 
-Otto is the automatic layer for your UGC content system.
+**Production UGC automation controller.**  
+One command → full stack (content → video) → live dashboard.
 
-**Goal:** script → video → ready for posting (hands-off)
+## Quick Start
 
-## Your Stack
+```bash
+git clone https://github.com/planlifegrateful-lang/otto-server-wow.git
+cd otto-server-wow
+bash start_otto_stack.sh
+```
+
+Open **http://127.0.0.1:8200**
+
+## What Otto does
+
+- Health-checks content-agent, webhook, video-builder every cycle
+- One-click / API trigger of the full pipeline
+- Auto-mode (optional) for scheduled content generation
+- Live status dashboard with real service state + history
+- Writes status + history JSON for external monitoring
+
+## Pipeline
+
+```
+ai-ugc :8100 → Planlife :8000 → Planlife :8001 → ./output/*.mp4
+                    ↑
+              Otto :8200 (controller + dashboard)
+```
+
+See **OTTO_UGC_README.md** for full API, env vars, and n8n integration.
+
+## Related
+
 | Repo | Role |
 |------|------|
 | [Ugc-business--os](https://github.com/planlifegrateful-lang/Ugc-business--os) | Ad Script Engine |
@@ -12,13 +40,6 @@ Otto is the automatic layer for your UGC content system.
 | [Planlife-agent0-openmanus](https://github.com/planlifegrateful-lang/Planlife-agent0-openmanus) | Video Pipeline |
 | **otto-server-wow** | Automatic Controller |
 
-## Quick Start (real server)
-```bash
-# Start video pipeline
-cd Planlife-agent0-openmanus && bash OpenManus/start-native.sh
+---
 
-# Start Otto
-python3 otto_controller.py
-```
-
-See `OTTO_UGC_README.md` for full details.
+OTTO v10 · 10/10 · Whatever it takes.

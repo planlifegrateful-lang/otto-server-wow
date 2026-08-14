@@ -3,157 +3,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🚀 OTTO SERVER - MAX WOW FACTOR</title>
+<title>OTTO v10 — UGC Automation Beast</title>
 <style>
+  :root {
+    --bg: #0a0a12;
+    --panel: #12121c;
+    --accent: #00ffcc;
+    --accent2: #ff0040;
+    --text: #e0f7f4;
+    --muted: #6b8a85;
+    --ok: #00e676;
+    --bad: #ff1744;
+    --warn: #ffab00;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-    color: #00ffcc;
-    font-family: 'Courier New', monospace;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
     min-height: 100vh;
-    padding: 20px;
-    overflow-x: hidden;
+    padding: 16px;
   }
-  .container { max-width: 900px; margin: 0 auto; }
-  h1 {
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header {
     text-align: center;
-    font-size: 2.5rem;
-    text-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffcc;
-    animation: pulse 2s infinite;
-    margin-bottom: 10px;
+    padding: 24px 0 12px;
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+  h1 {
+    font-size: 2.2rem;
+    color: var(--accent);
+    text-shadow: 0 0 24px rgba(0,255,204,0.5);
+    letter-spacing: 2px;
   }
-  .status {
-    background: rgba(0, 255, 204, 0.1);
-    border: 2px solid #00ffcc;
-    border-radius: 15px;
-    padding: 20px;
-    margin: 20px 0;
-    box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
-  }
+  .sub { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
   .live {
-    display: inline-block;
-    background: #ff0040;
-    color: white;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    animation: blink 1s infinite;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,0,64,0.15);
+    border: 1px solid var(--accent2);
+    color: var(--accent2);
+    padding: 4px 14px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700;
+    margin-top: 12px;
   }
-  @keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0.3; }
-  }
-  .tick {
-    background: #111;
-    border-left: 4px solid #00ffcc;
-    padding: 10px 15px;
-    margin: 10px 0;
-    font-size: 0.9rem;
-  }
-  .commands {
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+  .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
-    margin-top: 20px;
-  }
-  .cmd {
-    background: rgba(0,0,0,0.4);
-    border: 1px solid #00ffcc;
-    padding: 15px;
-    border-radius: 10px;
-    text-align: center;
-    transition: all 0.3s;
-  }
-  .cmd:hover {
-    background: #00ffcc;
-    color: #000;
-    transform: scale(1.05);
-  }
-  footer {
-    text-align: center;
-    margin-top: 40px;
-    opacity: 0.7;
-    font-size: 0.85rem;
-  }
-  .ascii {
-    text-align: center;
-    font-size: 1.2rem;
-    white-space: pre;
+    gap: 12px;
     margin: 20px 0;
-    color: #00ffaa;
   }
+  .card {
+    background: var(--panel);
+    border: 1px solid rgba(0,255,204,0.2);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .card h3 { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .card .val { font-size: 1.3rem; color: var(--accent); }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .warn { color: var(--warn); }
+
+  .svc {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .svc:last-child { border-bottom: none; }
+  .badge {
+    font-size: 0.7rem; padding: 3px 10px; border-radius: 12px; font-weight: 700;
+  }
+  .badge.up { background: rgba(0,230,118,0.15); color: var(--ok); }
+  .badge.down { background: rgba(255,23,68,0.15); color: var(--bad); }
+
+  .actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;
+  }
+  button, .btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  button:hover, .btn:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 20px rgba(0,255,204,0.4);
+  }
+  button.primary { background: var(--accent); color: #000; font-weight: 700; }
+  button.danger { border-color: var(--accent2); color: var(--accent2); }
+  button.danger:hover { background: var(--accent2); color: #fff; }
+
+  input, select {
+    background: var(--panel);
+    border: 1px solid rgba(0,255,204,0.3);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    min-width: 180px;
+  }
+
+  .logbox {
+    background: #08080f;
+    border: 1px solid rgba(0,255,204,0.15);
+    border-radius: 10px;
+    padding: 14px;
+    max-height: 320px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .tick { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--muted); }
+  .tick.ok { color: var(--ok); }
+  .tick.err { color: var(--bad); }
+
+  footer { text-align: center; margin-top: 30px; color: var(--muted); font-size: 0.8rem; }
 </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🚀 OTTO SERVER</h1>
-    <p style="text-align:center; font-size:1.2rem;">MAX WOW FACTOR • REAL-TIME • 24/7</p>
-    
-    <div class="status">
-      <p><span class="live">● LIVE</span> Server Status: BLAZING FAST | SECURE | FULLY AUTOMATED</p>
-      <p style="margin-top:10px;">Claude-mode + Grok firepower engaged</p>
-      <p>Whatever it takes — Job DONE!</p>
-    </div>
+<div class="wrap">
+  <header>
+    <h1>OTTO v10</h1>
+    <div class="sub">UGC Automation Beast · script → video → ready</div>
+    <div class="live"><span class="dot"></span> LIVE · 24/7</div>
+  </header>
 
-    <div class="ascii">
-  OOOO   TTTTT   TTTTT   OOOO  
-    </div>
-
-    <h2 style="margin: 20px 0 10px;">Real-Time Automation Beast</h2>
-    <div id="ticks">
-      <div class="tick">[System] OTTO 24/7 BEAST ACTIVE — Monitoring, processing, generating wow factor</div>
-      <div class="tick">[System] Real-time dashboard loaded successfully</div>
-    </div>
-
-    <h2 style="margin: 30px 0 10px;">Commands Ready</h2>
-    <div class="commands">
-      <div class="cmd">Deploy apps aggressively</div>
-      <div class="cmd">Automate all the things</div>
-      <div class="cmd">Wow the audience</div>
-      <div class="cmd">Mobile sync / PWA</div>
-      <div class="cmd">Real-time dashboard</div>
-      <div class="cmd">24/7 Persistence</div>
-    </div>
-
-    <footer>
-      <p>This is your public Otto portal.</p>
-      <p>Opened from phone? Add to Home Screen for PWA feel.</p>
-      <p>OTTO ONLINE — Type commands back in the chat with Grok.</p>
-      <p id="clock"></p>
-    </footer>
+  <div class="grid">
+    <div class="card"><h3>Cycle</h3><div class="val" id="cycle">—</div></div>
+    <div class="card"><h3>Auto Mode</h3><div class="val" id="auto">—</div></div>
+    <div class="card"><h3>Last Run</h3><div class="val" id="lastrun" style="font-size:0.95rem">—</div></div>
+    <div class="card"><h3>Version</h3><div class="val">10.0</div></div>
   </div>
 
-  <script>
-    function updateClock() {
-      document.getElementById('clock').textContent = new Date().toLocaleString();
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+  <div class="card" style="margin-bottom:16px">
+    <h3>Services</h3>
+    <div id="services">
+      <div class="svc"><span>content-agent :8100</span><span class="badge down">…</span></div>
+      <div class="svc"><span>webhook-listener :8000</span><span class="badge down">…</span></div>
+      <div class="svc"><span>video-builder :8001</span><span class="badge down">…</span></div>
+    </div>
+  </div>
 
-    // Fake live ticks for wow factor
-    const messages = [
-      "OTTO 24/7 BEAST TICK — Automating tasks aggressively...",
-      "✅ Monitoring server status",
-      "✅ Processing missions queue",
-      "✅ Generating wow factor content",
-      "✅ Ready for next command from boss",
-      "Heartbeat strong — 24/7 mode locked"
-    ];
-    let i = 0;
-    setInterval(() => {
-      const div = document.createElement('div');
-      div.className = 'tick';
-      div.textContent = `[${new Date().toLocaleTimeString()}] ${messages[i % messages.length]}`;
-      document.getElementById('ticks').prepend(div);
-      if (document.getElementById('ticks').children.length > 8) {
-        document.getElementById('ticks').lastChild.remove();
-      }
-      i++;
-    }, 8000);
-  </script>
+  <div class="actions">
+    <input id="topic" placeholder="topic (e.g. morning routine)" value="morning routine tips">
+    <select id="platform">
+      <option value="tiktok">tiktok</option>
+      <option value="instagram">instagram</option>
+      <option value="youtube">youtube</option>
+      <option value="x">x</option>
+      <option value="general">general</option>
+    </select>
+    <button class="primary" onclick="trigger()">▶ TRIGGER PIPELINE</button>
+    <button onclick="toggleAuto()">⚡ TOGGLE AUTO</button>
+    <button onclick="refresh()">↻ REFRESH</button>
+  </div>
+
+  <div class="card">
+    <h3>Activity</h3>
+    <div class="logbox" id="log"></div>
+  </div>
+
+  <footer>
+    <p>OTTO ONLINE · Polls /status every 5s · Trigger hits full content→video chain</p>
+    <p id="clock"></p>
+  </footer>
+</div>
+
+<script>
+const logEl = document.getElementById('log');
+function addTick(msg, cls='') {
+  const d = document.createElement('div');
+  d.className = 'tick ' + cls;
+  d.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  logEl.prepend(d);
+  while (logEl.children.length > 40) logEl.lastChild.remove();
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('/status');
+    const s = await r.json();
+    document.getElementById('cycle').textContent = s.cycle ?? '—';
+    document.getElementById('auto').textContent = s.auto_mode ? 'ON' : 'OFF';
+    document.getElementById('auto').className = 'val ' + (s.auto_mode ? 'ok' : 'warn');
+
+    const lr = s.last_run;
+    if (lr) {
+      document.getElementById('lastrun').textContent =
+        (lr.status === 'ok' ? '✅ ' : '❌ ') + (lr.filename || lr.topic || lr.status);
+      document.getElementById('lastrun').className = 'val ' + (lr.status === 'ok' ? 'ok' : 'bad');
+    }
+
+    const svcs = s.services || {};
+    const order = ['content', 'webhook', 'video'];
+    const labels = {
+      content: 'content-agent :8100',
+      webhook: 'webhook-listener :8000',
+      video: 'video-builder :8001',
+    };
+    const box = document.getElementById('services');
+    box.innerHTML = order.map(k => {
+      const v = svcs[k] || {};
+      const up = v.ok;
+      return `<div class="svc"><span>${labels[k]}</span><span class="badge ${up?'up':'down'}">${up?'UP':'DOWN'}</span></div>`;
+    }).join('');
+
+    if (s.history && s.history.length) {
+      // already shown via last_run
+    }
+  } catch (e) {
+    addTick('Status fetch failed: ' + e.message, 'err');
+  }
+}
+
+async function trigger() {
+  const topic = document.getElementById('topic').value || 'morning routine tips';
+  const platform = document.getElementById('platform').value;
+  addTick(`Triggering pipeline → ${topic} / ${platform}`);
+  try {
+    const r = await fetch('/trigger', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({topic, platform}),
+    });
+    const data = await r.json();
+    if (data.status === 'ok') {
+      addTick(`SUCCESS → ${data.filename || 'video ready'} (${data.duration_sec||'?'}s)`, 'ok');
+    } else {
+      addTick(`FAILED → ${data.error || JSON.stringify(data)}`, 'err');
+    }
+    refresh();
+  } catch (e) {
+    addTick('Trigger error: ' + e.message, 'err');
+  }
+}
+
+async function toggleAuto() {
+  try {
+    const r = await fetch('/auto', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+    const d = await r.json();
+    addTick(`Auto mode → ${d.auto_mode ? 'ON' : 'OFF'}`);
+    refresh();
+  } catch (e) {
+    addTick('Toggle failed: ' + e.message, 'err');
+  }
+}
+
+setInterval(refresh, 5000);
+refresh();
+setInterval(() => {
+  document.getElementById('clock').textContent = new Date().toLocaleString();
+}, 1000);
+</script>
 </body>
 </html>
