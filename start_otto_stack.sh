@@ -100,8 +100,9 @@ else
   # shellcheck disable=SC1091
   source venv/bin/activate
 fi
-if command -v fuser &>/dev/null; then
-  fuser -k 8200/tcp 2>/dev/null || true
+if command -v fuser &>/dev/null && fuser -s 8200/tcp 2>/dev/null; then
+  echo "ERROR: port 8200 is already in use. Stop the existing controller yourself or choose another port." >&2
+  exit 1
 fi
 nohup env \
   CONTENT_URL=http://127.0.0.1:8100 \
