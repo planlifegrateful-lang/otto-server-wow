@@ -13,6 +13,8 @@ bash start_otto_stack.sh
 
 Open **http://127.0.0.1:8200**
 
+**Security:** the dashboard binds to localhost by default. To intentionally allow access from another device on a trusted LAN, start it with `OTTO_HOST=0.0.0.0` and apply firewall/authentication controls first. Do not expose the unauthenticated `/trigger` or `/auto` endpoints to the public internet.
+
 ## What Otto does
 
 - Health-checks content-agent, webhook, video-builder every cycle
