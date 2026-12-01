@@ -24,6 +24,7 @@ AUTO_TRIGGER  = os.environ.get("OTTO_AUTO_TRIGGER", "0") == "1"
 DEFAULT_TOPIC = os.environ.get("OTTO_DEFAULT_TOPIC", "morning routine tips")
 DEFAULT_PLAT  = os.environ.get("OTTO_DEFAULT_PLATFORM", "tiktok")
 PORT          = int(os.environ.get("OTTO_PORT", "8200"))
+HOST          = os.environ.get("OTTO_HOST", "127.0.0.1")
 
 STATUS_FILE   = Path("otto_status.json")
 HISTORY_FILE  = Path("otto_history.json")
@@ -283,8 +284,8 @@ def background_loop():
 def main():
     t = threading.Thread(target=background_loop, daemon=True)
     t.start()
-    log(f"Otto API listening on 0.0.0.0:{PORT}")
-    app.run(host="0.0.0.0", port=PORT, threaded=True)
+    log(f"Otto API listening on {HOST}:{PORT}")
+    app.run(host=HOST, port=PORT, threaded=True)
 
 if __name__ == "__main__":
     main()
