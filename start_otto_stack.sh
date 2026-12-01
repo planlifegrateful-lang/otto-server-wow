@@ -38,7 +38,7 @@ if [ ! -d "$PLANLIFE_DIR/video-builder" ]; then
 fi
 if [ ! -d "$AI_UGC_DIR/content-agent" ]; then
   echo "Cloning ai-ugc..."
-  git clone --depth 1 https://github.com/planlifegrateful-lang/ai-ugc.git "$AI_UGC_DIR" || true
+  git clone --depth 1 https://github.com/planlifegrateful-lang/ai-ugc.git "$AI_UGC_DIR" || { echo "ERROR: could not prepare ai-ugc; stopping instead of starting an incomplete stack." >&2; exit 1; }
 fi
 
 mkdir -p "$OUTPUT_DIR"
@@ -75,11 +75,11 @@ start_py() {
 }
 
 # ── services ────────────────────────────────────────────────
-if [ -d "$AI_UGC_DIR/content-agent" ]; then
-  start_py "content-agent" "$AI_UGC_DIR/content-agent" 8100 "flask"
-else
-  echo "SKIP content-agent (ai-ugc missing — private repo? clone manually)"
+if [ ! -d "$AI_UGC_DIR/content-agent" ]; then
+  echo "ERROR: content-agent is missing at $AI_UGC_DIR/content-agent. Refusing to report a partial stack as ready." >&2
+  exit 1
 fi
+start_py "content-agent" "$AI_UGC_DIR/content-agent" 8100 "flask"
 
 start_py "video-builder" "$PLANLIFE_DIR/video-builder" 8001 "flask pillow" \
   "OUTPUT_DIR=$OUTPUT_DIR" "PORT=8001"
@@ -114,10 +114,29 @@ echo $! > /tmp/otto-controller.pid
 echo "  PID $(cat /tmp/otto-controller.pid)  log=/tmp/otto-controller.log"
 deactivate 2>/dev/null || true
 
-sleep 2
+wait_health() {
+  local name="$1" url="$2"
+  for attempt in {1..20}; do
+    if python3 -c 'import sys, urllib.request; urllib.request.urlopen(sys.argv[1] + "/health", timeout=2)' "$url" >/dev/null 2>&1; then
+      echo "  OK  $name"
+      return 0
+    fi
+    sleep 1
+  done
+  echo "ERROR: $name did not become healthy at $url/health. Check logs in /tmp." >&2
+  return 1
+}
+
+echo ""
+echo "Checking service health..."
+wait_health "content-agent" "http://127.0.0.1:8100"
+wait_health "video-builder" "http://127.0.0.1:8001"
+wait_health "webhook-listener" "http://127.0.0.1:8000"
+wait_health "otto-controller" "http://127.0.0.1:8200"
+
 echo ""
 echo "════════════════════════════════════════════════════"
-echo "  ALL SYSTEMS UP"
+echo "  ALL SYSTEMS HEALTHY"
 echo "════════════════════════════════════════════════════"
 echo "  Dashboard:  http://127.0.0.1:8200"
 echo "  Health:     curl -s http://127.0.0.1:8200/health | jq"
